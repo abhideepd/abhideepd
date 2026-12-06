@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
-  <title>Abhideep Das — Dual-Watch Timezone Workbench &amp; Engineering Portfolio</title>
+  <title>Abhideep Das — Backend Engineer &amp; Developer Tools</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mechanical dual-watch timezone converter and backend engineering workbench by Abhideep Das.">
+  <meta name="description"
+    content="Personal site and developer tools by Abhideep Das — Dual Chrono timezone converter, JAXB formatter, and grep/zgrep log search.">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
@@ -131,7 +135,9 @@
       --syn-punc: #64748b;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -234,7 +240,9 @@
     }
 
     @media (min-width: 640px) {
-      .brand-tag { display: inline-block; }
+      .brand-tag {
+        display: inline-block;
+      }
     }
 
     .nav-links {
@@ -634,13 +642,11 @@
       height: 36px;
       border-radius: 3px 5px 5px 3px;
       border: 1px solid var(--case-rim);
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--case-outer) 0px,
-        var(--case-outer) 3px,
-        var(--case-bezel) 3px,
-        var(--case-bezel) 5px
-      );
+      background: repeating-linear-gradient(to bottom,
+          var(--case-outer) 0px,
+          var(--case-outer) 3px,
+          var(--case-bezel) 3px,
+          var(--case-bezel) 5px);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -786,11 +792,46 @@
     }
 
     /* Portfolio Sections Below the Workbench */
-    .portfolio-sections {
+    .profile-dock {
       border-top: 1px solid var(--border-subtle);
-      padding: 44px 0 64px;
+      padding: 28px 0 44px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-panel {
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-panel[hidden] {
+      display: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .portfolio-sections {
+      margin-top: 28px;
       display: grid;
       gap: 44px;
+    }
+
+    .portfolio-sections[hidden] {
+      display: none;
     }
 
     .section-header {
@@ -1121,14 +1162,39 @@
       min-width: 0;
     }
 
-    .syn-kw { color: var(--syn-kw); font-weight: 500; }
-    .syn-type { color: var(--syn-type); }
-    .syn-str { color: var(--syn-str); }
-    .syn-attr { color: var(--syn-attr); }
-    .syn-num { color: var(--syn-num); }
-    .syn-anno { color: var(--syn-anno); }
-    .syn-cmnt { color: var(--syn-cmnt); font-style: italic; }
-    .syn-punc { color: var(--syn-punc); }
+    .syn-kw {
+      color: var(--syn-kw);
+      font-weight: 500;
+    }
+
+    .syn-type {
+      color: var(--syn-type);
+    }
+
+    .syn-str {
+      color: var(--syn-str);
+    }
+
+    .syn-attr {
+      color: var(--syn-attr);
+    }
+
+    .syn-num {
+      color: var(--syn-num);
+    }
+
+    .syn-anno {
+      color: var(--syn-anno);
+    }
+
+    .syn-cmnt {
+      color: var(--syn-cmnt);
+      font-style: italic;
+    }
+
+    .syn-punc {
+      color: var(--syn-punc);
+    }
 
     /* Java-Only Class Switcher View */
     .java-only-view {
@@ -1818,10 +1884,12 @@
       .watches-stage {
         grid-template-columns: 1fr;
       }
+
       .sync-bridge {
         flex-direction: row;
         padding: 4px 0;
       }
+
       .tool-bar {
         grid-template-columns: 1fr;
       }
@@ -1834,6 +1902,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Header -->
@@ -1843,11 +1912,11 @@
         <a href="#" class="brand">
           <span class="brand-monogram">AD</span>
           <span>Abhideep Das</span>
-          <span class="brand-tag mono">Backend Engineer · Workbench</span>
+          <span class="brand-tag mono">Backend Engineer</span>
         </a>
 
         <ul class="nav-links">
-          <li><a href="#workbench">Workbench</a></li>
+          <li><a href="#workbench">Tools</a></li>
           <li><a href="#opensource">Open Source</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#stack">Stack</a></li>
@@ -1859,7 +1928,8 @@
             <span>Cmd</span>
             <span class="kbd">⌘K</span>
           </button>
-          <button type="button" class="btn-compact btn-icon" id="themeToggleBtn" title="Toggle Theme" aria-label="Toggle color theme">
+          <button type="button" class="btn-compact btn-icon" id="themeToggleBtn" title="Toggle Theme"
+            aria-label="Toggle color theme">
             <span id="themeIcon">☀️</span>
           </button>
         </div>
@@ -1868,10 +1938,10 @@
   </header>
 
   <main class="container">
-    <!-- Extensible Utility Workbench -->
-    <section class="workbench" id="workbench" aria-label="Developer Utility Workbench">
+    <!-- Developer Tools -->
+    <section class="workbench" id="workbench" aria-label="Developer Tools">
       <div class="workbench-chrome">
-        <div class="tool-rail" id="toolRail" role="tablist" aria-label="Workbench tools"></div>
+        <div class="tool-rail" id="toolRail" role="tablist" aria-label="Developer tools"></div>
         <div class="workbench-meta mono">
           <span>0 Trackers · Client-Side</span>
           <span class="kbd" title="Switch tools via Command Palette">⌘K</span>
@@ -1890,231 +1960,314 @@
             </div>
 
             <div class="toolbar-controls">
-              <button type="button" class="btn-compact" id="copySummaryBtn" title="Copy formatted time">Copy Time</button>
-              <button type="button" class="btn-compact btn-brass" id="nowBtn" title="Reset both watches to live current time">↺ Now</button>
+              <input type="date" class="btn-compact mono" id="chronoDateInput" title="Select date (Watch A timezone)"
+                aria-label="Select date">
+              <button type="button" class="btn-compact" id="copySummaryBtn" title="Copy formatted time">Copy
+                Time</button>
+              <button type="button" class="btn-compact btn-brass" id="nowBtn"
+                title="Reset both watches to live current time">↺ Now</button>
             </div>
           </div>
 
-      <!-- Two Synchronized Mechanical Watches -->
-      <div class="watches-stage">
-        <!-- Watch A -->
-        <article class="watch-panel" id="panelA">
-          <div class="watch-panel-top">
-            <button type="button" class="tz-trigger" id="tzTriggerA" title="Change Watch A timezone">
-              <span class="tz-city" id="tzCityA">Local</span>
-              <span aria-hidden="true">▾</span>
-            </button>
-            <span class="tz-offset-pill" id="tzOffsetA">UTC+5:30</span>
-          </div>
+          <!-- Two Synchronized Mechanical Watches -->
+          <div class="watches-stage">
+            <!-- Watch A -->
+            <article class="watch-panel" id="panelA">
+              <div class="watch-panel-top">
+                <button type="button" class="tz-trigger" id="tzTriggerA" title="Change Watch A timezone">
+                  <span class="tz-city" id="tzCityA">Local</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <span class="tz-offset-pill" id="tzOffsetA">UTC+5:30</span>
+              </div>
 
-          <div class="watch-casing">
-            <svg class="watch-svg" id="watchSvgA" viewBox="0 0 320 320" role="img" aria-label="Watch A interactive analog dial">
-              <defs>
-                <radialGradient id="dialGradA" cx="50%" cy="42%" r="60%">
-                  <stop offset="0%" stop-color="var(--dial-day)" stop-opacity="1" id="gradStopA1"/>
-                  <stop offset="100%" stop-color="var(--dial-night)" stop-opacity="1" id="gradStopA2"/>
-                </radialGradient>
-              </defs>
-              <!-- Lugs & Case -->
-              <rect x="96" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-              <rect x="208" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-              <rect x="96" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-              <rect x="208" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
+              <div class="watch-casing">
+                <svg class="watch-svg" id="watchSvgA" viewBox="0 0 320 320" role="img"
+                  aria-label="Watch A interactive analog dial">
+                  <defs>
+                    <radialGradient id="dialGradA" cx="50%" cy="42%" r="60%">
+                      <stop offset="0%" stop-color="var(--dial-day)" stop-opacity="1" id="gradStopA1" />
+                      <stop offset="100%" stop-color="var(--dial-night)" stop-opacity="1" id="gradStopA2" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Lugs & Case -->
+                  <rect x="96" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+                  <rect x="208" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+                  <rect x="96" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+                  <rect x="208" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
 
-              <circle cx="160" cy="160" r="144" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1.5"/>
-              <circle cx="160" cy="160" r="136" fill="var(--case-bezel)" stroke="var(--dial-ring)" stroke-width="1"/>
-              <circle cx="160" cy="160" r="127" fill="url(#dialGradA)" stroke="var(--dial-ring)" stroke-width="1.2" id="dialFaceA"/>
+                  <circle cx="160" cy="160" r="144" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1.5" />
+                  <circle cx="160" cy="160" r="136" fill="var(--case-bezel)" stroke="var(--dial-ring)"
+                    stroke-width="1" />
+                  <circle cx="160" cy="160" r="127" fill="url(#dialGradA)" stroke="var(--dial-ring)" stroke-width="1.2"
+                    id="dialFaceA" />
 
-              <!-- Tick Ring -->
-              <g id="ticksA"></g>
+                  <!-- Tick Ring -->
+                  <g id="ticksA"></g>
 
-              <!-- 12 o'clock Zone Code -->
-              <text x="160" y="78" text-anchor="middle" fill="var(--accent-brass)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.4" id="dialCodeA">IST</text>
+                  <!-- 12 o'clock Zone Code -->
+                  <text x="160" y="78" text-anchor="middle" fill="var(--accent-brass)"
+                    font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.4"
+                    id="dialCodeA">IST</text>
 
-              <!-- 9 o'clock Month Aperture -->
-              <g>
-                <rect x="60" y="148" width="42" height="24" rx="4" fill="var(--window-bg)" stroke="var(--window-border)" stroke-width="1.2"/>
-                <text x="81" y="164" text-anchor="middle" fill="var(--window-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.8" id="dialMonthA">DEC</text>
-              </g>
+                  <!-- 9 o'clock Month Aperture -->
+                  <g>
+                    <rect x="60" y="148" width="42" height="24" rx="4" fill="var(--window-bg)"
+                      stroke="var(--window-border)" stroke-width="1.2" />
+                    <text x="81" y="164" text-anchor="middle" fill="var(--window-text)"
+                      font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.8"
+                      id="dialMonthA">DEC</text>
+                  </g>
 
-              <!-- 3 o'clock Day-Date Window -->
-              <g>
-                <rect x="204" y="148" width="66" height="24" rx="4" fill="var(--window-bg)" stroke="var(--window-border)" stroke-width="1.2"/>
-                <line x1="239" y1="151" x2="239" y2="169" stroke="var(--window-border)" stroke-width="1"/>
-                <text x="221.5" y="164" text-anchor="middle" fill="var(--accent-brass)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" id="dialWeekdayA">SAT</text>
-                <text x="254" y="164" text-anchor="middle" fill="var(--window-text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" id="dialDateA">05</text>
-              </g>
+                  <!-- 3 o'clock Day-Date Window -->
+                  <g>
+                    <rect x="204" y="148" width="66" height="24" rx="4" fill="var(--window-bg)"
+                      stroke="var(--window-border)" stroke-width="1.2" />
+                    <line x1="239" y1="151" x2="239" y2="169" stroke="var(--window-border)" stroke-width="1" />
+                    <text x="221.5" y="164" text-anchor="middle" fill="var(--accent-brass)"
+                      font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700"
+                      id="dialWeekdayA">SAT</text>
+                    <text x="254" y="164" text-anchor="middle" fill="var(--window-text)"
+                      font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700"
+                      id="dialDateA">05</text>
+                  </g>
 
-              <!-- 6 o'clock 24-Hour GMT & AM/PM Sub-dial -->
-              <g>
-                <circle cx="160" cy="218" r="29" fill="var(--subdial-bg)" stroke="var(--window-border)" stroke-width="1.2"/>
-                <path d="M 134 218 A 26 26 0 0 1 186 218" fill="none" stroke="var(--accent-brass)" stroke-opacity="0.35" stroke-width="3"/>
-                <text x="160" y="198" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">24</text>
-                <text x="180" y="220.5" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">6</text>
-                <text x="160" y="241" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">12</text>
-                <text x="140" y="220.5" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">18</text>
-                <text x="160" y="231" text-anchor="middle" fill="var(--accent-lume)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" id="dialAmPmA">PM</text>
-                <g id="subHandA" transform="rotate(0 160 218)">
-                  <line x1="160" y1="218" x2="160" y2="196" stroke="var(--accent-brass)" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="160" cy="218" r="2.5" fill="var(--accent-brass)"/>
-                </g>
-              </g>
+                  <!-- 6 o'clock 24-Hour GMT & AM/PM Sub-dial -->
+                  <g>
+                    <circle cx="160" cy="218" r="29" fill="var(--subdial-bg)" stroke="var(--window-border)"
+                      stroke-width="1.2" />
+                    <path d="M 160 192 A 26 26 0 0 1 160 244" fill="none" stroke="var(--accent-brass)"
+                      stroke-opacity="0.35" stroke-width="3" />
+                    <text x="160" y="198" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">24</text>
+                    <text x="180" y="220.5" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">6</text>
+                    <text x="160" y="241" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">12</text>
+                    <text x="140" y="220.5" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">18</text>
+                    <text x="160" y="231" text-anchor="middle" fill="var(--accent-lume)"
+                      font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" id="dialAmPmA">PM</text>
+                    <g id="subHandA" transform="rotate(0 160 218)">
+                      <line x1="160" y1="218" x2="160" y2="196" stroke="var(--accent-brass)" stroke-width="2"
+                        stroke-linecap="round" />
+                      <circle cx="160" cy="218" r="2.5" fill="var(--accent-brass)" />
+                    </g>
+                  </g>
 
-              <!-- Hands -->
-              <g id="hourHandGroupA" class="hand-hit" data-watch="A" data-hand="hour" transform="rotate(0 160 160)">
-                <line x1="160" y1="168" x2="160" y2="86" stroke="transparent" stroke-width="26" stroke-linecap="round"/>
-                <polygon points="155.5,166 157,96 160,86 163,96 164.5,166" fill="var(--hand-hour)"/>
-                <line x1="160" y1="146" x2="160" y2="104" stroke="var(--accent-lume)" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-              </g>
+                  <!-- Hands -->
+                  <g id="hourHandGroupA" class="hand-hit" data-watch="A" data-hand="hour" transform="rotate(0 160 160)">
+                    <line x1="160" y1="168" x2="160" y2="86" stroke="transparent" stroke-width="26"
+                      stroke-linecap="round" />
+                    <polygon points="155.5,166 157,96 160,86 163,96 164.5,166" fill="var(--hand-hour)" />
+                    <line x1="160" y1="146" x2="160" y2="104" stroke="var(--accent-lume)" stroke-width="1.8"
+                      stroke-linecap="round" opacity="0.75" />
+                  </g>
 
-              <g id="minuteHandGroupA" class="hand-hit" data-watch="A" data-hand="minute" transform="rotate(0 160 160)">
-                <line x1="160" y1="170" x2="160" y2="48" stroke="transparent" stroke-width="22" stroke-linecap="round"/>
-                <polygon points="156.5,168 158,62 160,48 162,62 163.5,168" fill="var(--hand-minute)"/>
-                <line x1="160" y1="144" x2="160" y2="66" stroke="var(--accent-brass)" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
-              </g>
+                  <g id="minuteHandGroupA" class="hand-hit" data-watch="A" data-hand="minute"
+                    transform="rotate(0 160 160)">
+                    <line x1="160" y1="170" x2="160" y2="48" stroke="transparent" stroke-width="22"
+                      stroke-linecap="round" />
+                    <polygon points="156.5,168 158,62 160,48 162,62 163.5,168" fill="var(--hand-minute)" />
+                    <line x1="160" y1="144" x2="160" y2="66" stroke="var(--accent-brass)" stroke-width="1.6"
+                      stroke-linecap="round" opacity="0.85" />
+                  </g>
 
-              <g id="secondHandGroupA" transform="rotate(0 160 160)">
-                <line x1="160" y1="184" x2="160" y2="44" stroke="var(--hand-second)" stroke-width="1.4" stroke-linecap="round"/>
-                <circle cx="160" cy="180" r="3" fill="var(--hand-second)"/>
-              </g>
+                  <g id="secondHandGroupA" transform="rotate(0 160 160)">
+                    <line x1="160" y1="184" x2="160" y2="44" stroke="var(--hand-second)" stroke-width="1.4"
+                      stroke-linecap="round" />
+                    <circle cx="160" cy="180" r="3" fill="var(--hand-second)" />
+                  </g>
 
-              <!-- Center Pinion -->
-              <circle cx="160" cy="160" r="6.5" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1.2"/>
-              <circle cx="160" cy="160" r="2.5" fill="var(--accent-brass)"/>
-            </svg>
+                  <!-- Center Pinion -->
+                  <circle cx="160" cy="160" r="6.5" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1.2" />
+                  <circle cx="160" cy="160" r="2.5" fill="var(--accent-brass)" />
+                </svg>
 
-            <button type="button" class="watch-crown" data-reset-now aria-label="Reset Watch A to current live time">
-              <span class="watch-crown-label">Reset Now</span>
-            </button>
-          </div>
+                <button type="button" class="watch-crown" data-reset-now
+                  aria-label="Reset Watch A to current live time">
+                  <span class="watch-crown-label">Reset Now</span>
+                </button>
+              </div>
 
-          <div class="watch-digital">
-            <div class="digital-time-row">
-              <span class="digital-time mono" id="digitalTimeA">12:00 AM</span>
+              <div class="watch-digital">
+                <div class="digital-time-row">
+                  <span class="digital-time mono" id="digitalTimeA">12:00 AM</span>
+                </div>
+                <div class="digital-date">
+                  <span id="digitalDateA">Sat, Dec 5, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Center UTC Time, Swap & Difference -->
+            <div class="sync-bridge">
+              <div class="delta-badge" aria-live="polite">
+                <span>UTC</span>
+                <strong id="utcTimeDisplay">—</strong>
+                <span id="utcDateDisplay">—</span>
+              </div>
+              <button type="button" class="swap-btn" id="swapBtn" title="Swap Watch A and Watch B timezones"
+                aria-label="Swap timezones">
+                ⇄
+              </button>
+              <div class="delta-badge" aria-live="polite">
+                <strong id="diffDisplay">—</strong>
+                <span id="diffNote">difference</span>
+              </div>
+              <div class="delta-badge" aria-live="polite">
+                <span>Epoch</span>
+                <strong id="epochSecDisplay">—</strong>
+                <div style="display:flex;justify-content:center;gap:6px;margin-top:4px;">
+                  <button type="button" class="nudge-btn" id="copyEpochSecBtn"
+                    title="Copy Unix epoch in seconds">s</button>
+                  <button type="button" class="nudge-btn" id="copyEpochMsBtn"
+                    title="Copy Unix epoch in milliseconds">ms</button>
+                </div>
+              </div>
             </div>
-            <div class="digital-date">
-              <span id="digitalDateA">Sat, Dec 5, 2026</span>
-            </div>
+
+            <!-- Watch B -->
+            <article class="watch-panel" id="panelB">
+              <div class="watch-panel-top">
+                <button type="button" class="tz-trigger" id="tzTriggerB" title="Change Watch B timezone">
+                  <span class="tz-city" id="tzCityB">New York</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <span class="tz-offset-pill" id="tzOffsetB">UTC-5:00</span>
+              </div>
+
+              <div class="watch-casing">
+                <svg class="watch-svg" id="watchSvgB" viewBox="0 0 320 320" role="img"
+                  aria-label="Watch B interactive analog dial">
+                  <defs>
+                    <radialGradient id="dialGradB" cx="50%" cy="42%" r="60%">
+                      <stop offset="0%" stop-color="var(--dial-day)" stop-opacity="1" id="gradStopB1" />
+                      <stop offset="100%" stop-color="var(--dial-night)" stop-opacity="1" id="gradStopB2" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Lugs & Case -->
+                  <rect x="96" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+                  <rect x="208" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+                  <rect x="96" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+                  <rect x="208" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1" />
+
+                  <circle cx="160" cy="160" r="144" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1.5" />
+                  <circle cx="160" cy="160" r="136" fill="var(--case-bezel)" stroke="var(--dial-ring)"
+                    stroke-width="1" />
+                  <circle cx="160" cy="160" r="127" fill="url(#dialGradB)" stroke="var(--dial-ring)" stroke-width="1.2"
+                    id="dialFaceB" />
+
+                  <!-- Tick Ring -->
+                  <g id="ticksB"></g>
+
+                  <!-- 12 o'clock Zone Code -->
+                  <text x="160" y="78" text-anchor="middle" fill="var(--accent-brass)"
+                    font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.4"
+                    id="dialCodeB">EST</text>
+
+                  <!-- 9 o'clock Month Aperture -->
+                  <g>
+                    <rect x="60" y="148" width="42" height="24" rx="4" fill="var(--window-bg)"
+                      stroke="var(--window-border)" stroke-width="1.2" />
+                    <text x="81" y="164" text-anchor="middle" fill="var(--window-text)"
+                      font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.8"
+                      id="dialMonthB">DEC</text>
+                  </g>
+
+                  <!-- 3 o'clock Day-Date Window -->
+                  <g>
+                    <rect x="204" y="148" width="66" height="24" rx="4" fill="var(--window-bg)"
+                      stroke="var(--window-border)" stroke-width="1.2" />
+                    <line x1="239" y1="151" x2="239" y2="169" stroke="var(--window-border)" stroke-width="1" />
+                    <text x="221.5" y="164" text-anchor="middle" fill="var(--accent-brass)"
+                      font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700"
+                      id="dialWeekdayB">SAT</text>
+                    <text x="254" y="164" text-anchor="middle" fill="var(--window-text)"
+                      font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700"
+                      id="dialDateB">05</text>
+                  </g>
+
+                  <!-- 6 o'clock 24-Hour GMT & AM/PM Sub-dial -->
+                  <g>
+                    <circle cx="160" cy="218" r="29" fill="var(--subdial-bg)" stroke="var(--window-border)"
+                      stroke-width="1.2" />
+                    <path d="M 160 192 A 26 26 0 0 1 160 244" fill="none" stroke="var(--accent-brass)"
+                      stroke-opacity="0.35" stroke-width="3" />
+                    <text x="160" y="198" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">24</text>
+                    <text x="180" y="220.5" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">6</text>
+                    <text x="160" y="241" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">12</text>
+                    <text x="140" y="220.5" text-anchor="middle" fill="var(--dial-tick)"
+                      font-family="JetBrains Mono, monospace" font-size="7.5">18</text>
+                    <text x="160" y="231" text-anchor="middle" fill="var(--accent-lume)"
+                      font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" id="dialAmPmB">PM</text>
+                    <g id="subHandB" transform="rotate(0 160 218)">
+                      <line x1="160" y1="218" x2="160" y2="196" stroke="var(--accent-brass)" stroke-width="2"
+                        stroke-linecap="round" />
+                      <circle cx="160" cy="218" r="2.5" fill="var(--accent-brass)" />
+                    </g>
+                  </g>
+
+                  <!-- Hands -->
+                  <g id="hourHandGroupB" class="hand-hit" data-watch="B" data-hand="hour" transform="rotate(0 160 160)">
+                    <line x1="160" y1="168" x2="160" y2="86" stroke="transparent" stroke-width="26"
+                      stroke-linecap="round" />
+                    <polygon points="155.5,166 157,96 160,86 163,96 164.5,166" fill="var(--hand-hour)" />
+                    <line x1="160" y1="146" x2="160" y2="104" stroke="var(--accent-lume)" stroke-width="1.8"
+                      stroke-linecap="round" opacity="0.75" />
+                  </g>
+
+                  <g id="minuteHandGroupB" class="hand-hit" data-watch="B" data-hand="minute"
+                    transform="rotate(0 160 160)">
+                    <line x1="160" y1="170" x2="160" y2="48" stroke="transparent" stroke-width="22"
+                      stroke-linecap="round" />
+                    <polygon points="156.5,168 158,62 160,48 162,62 163.5,168" fill="var(--hand-minute)" />
+                    <line x1="160" y1="144" x2="160" y2="66" stroke="var(--accent-brass)" stroke-width="1.6"
+                      stroke-linecap="round" opacity="0.85" />
+                  </g>
+
+                  <g id="secondHandGroupB" transform="rotate(0 160 160)">
+                    <line x1="160" y1="184" x2="160" y2="44" stroke="var(--hand-second)" stroke-width="1.4"
+                      stroke-linecap="round" />
+                    <circle cx="160" cy="180" r="3" fill="var(--hand-second)" />
+                  </g>
+
+                  <!-- Center Pinion -->
+                  <circle cx="160" cy="160" r="6.5" fill="var(--case-outer)" stroke="var(--case-rim)"
+                    stroke-width="1.2" />
+                  <circle cx="160" cy="160" r="2.5" fill="var(--accent-brass)" />
+                </svg>
+
+                <button type="button" class="watch-crown" data-reset-now
+                  aria-label="Reset Watch B to current live time">
+                  <span class="watch-crown-label">Reset Now</span>
+                </button>
+              </div>
+
+              <div class="watch-digital">
+                <div class="digital-time-row">
+                  <span class="digital-time mono" id="digitalTimeB">12:00 AM</span>
+                </div>
+                <div class="digital-date">
+                  <span id="digitalDateB">Sat, Dec 5, 2026</span>
+                </div>
+              </div>
+            </article>
           </div>
-        </article>
-
-        <!-- Center UTC Time, Swap & Difference -->
-        <div class="sync-bridge">
-          <div class="delta-badge" aria-live="polite">
-            <span>UTC</span>
-            <strong id="utcTimeDisplay">—</strong>
-            <span id="utcDateDisplay">—</span>
-          </div>
-          <button type="button" class="swap-btn" id="swapBtn" title="Swap Watch A and Watch B timezones" aria-label="Swap timezones">
-            ⇄
-          </button>
-          <div class="delta-badge" aria-live="polite">
-            <strong id="diffDisplay">—</strong>
-            <span id="diffNote">difference</span>
-          </div>
-        </div>
-
-        <!-- Watch B -->
-        <article class="watch-panel" id="panelB">
-          <div class="watch-panel-top">
-            <button type="button" class="tz-trigger" id="tzTriggerB" title="Change Watch B timezone">
-              <span class="tz-city" id="tzCityB">New York</span>
-              <span aria-hidden="true">▾</span>
-            </button>
-            <span class="tz-offset-pill" id="tzOffsetB">UTC-5:00</span>
-          </div>
-
-          <div class="watch-casing">
-            <svg class="watch-svg" id="watchSvgB" viewBox="0 0 320 320" role="img" aria-label="Watch B interactive analog dial">
-              <defs>
-                <radialGradient id="dialGradB" cx="50%" cy="42%" r="60%">
-                  <stop offset="0%" stop-color="var(--dial-day)" stop-opacity="1" id="gradStopB1"/>
-                  <stop offset="100%" stop-color="var(--dial-night)" stop-opacity="1" id="gradStopB2"/>
-                </radialGradient>
-              </defs>
-              <!-- Lugs & Case -->
-              <rect x="96" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-              <rect x="208" y="4" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-              <rect x="96" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-              <rect x="208" y="284" width="16" height="32" rx="4" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1"/>
-
-              <circle cx="160" cy="160" r="144" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1.5"/>
-              <circle cx="160" cy="160" r="136" fill="var(--case-bezel)" stroke="var(--dial-ring)" stroke-width="1"/>
-              <circle cx="160" cy="160" r="127" fill="url(#dialGradB)" stroke="var(--dial-ring)" stroke-width="1.2" id="dialFaceB"/>
-
-              <!-- Tick Ring -->
-              <g id="ticksB"></g>
-
-              <!-- 12 o'clock Zone Code -->
-              <text x="160" y="78" text-anchor="middle" fill="var(--accent-brass)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.4" id="dialCodeB">EST</text>
-
-              <!-- 9 o'clock Month Aperture -->
-              <g>
-                <rect x="60" y="148" width="42" height="24" rx="4" fill="var(--window-bg)" stroke="var(--window-border)" stroke-width="1.2"/>
-                <text x="81" y="164" text-anchor="middle" fill="var(--window-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.8" id="dialMonthB">DEC</text>
-              </g>
-
-              <!-- 3 o'clock Day-Date Window -->
-              <g>
-                <rect x="204" y="148" width="66" height="24" rx="4" fill="var(--window-bg)" stroke="var(--window-border)" stroke-width="1.2"/>
-                <line x1="239" y1="151" x2="239" y2="169" stroke="var(--window-border)" stroke-width="1"/>
-                <text x="221.5" y="164" text-anchor="middle" fill="var(--accent-brass)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" id="dialWeekdayB">SAT</text>
-                <text x="254" y="164" text-anchor="middle" fill="var(--window-text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" id="dialDateB">05</text>
-              </g>
-
-              <!-- 6 o'clock 24-Hour GMT & AM/PM Sub-dial -->
-              <g>
-                <circle cx="160" cy="218" r="29" fill="var(--subdial-bg)" stroke="var(--window-border)" stroke-width="1.2"/>
-                <path d="M 134 218 A 26 26 0 0 1 186 218" fill="none" stroke="var(--accent-brass)" stroke-opacity="0.35" stroke-width="3"/>
-                <text x="160" y="198" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">24</text>
-                <text x="180" y="220.5" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">6</text>
-                <text x="160" y="241" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">12</text>
-                <text x="140" y="220.5" text-anchor="middle" fill="var(--dial-tick)" font-family="JetBrains Mono, monospace" font-size="7.5">18</text>
-                <text x="160" y="231" text-anchor="middle" fill="var(--accent-lume)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" id="dialAmPmB">PM</text>
-                <g id="subHandB" transform="rotate(0 160 218)">
-                  <line x1="160" y1="218" x2="160" y2="196" stroke="var(--accent-brass)" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="160" cy="218" r="2.5" fill="var(--accent-brass)"/>
-                </g>
-              </g>
-
-              <!-- Hands -->
-              <g id="hourHandGroupB" class="hand-hit" data-watch="B" data-hand="hour" transform="rotate(0 160 160)">
-                <line x1="160" y1="168" x2="160" y2="86" stroke="transparent" stroke-width="26" stroke-linecap="round"/>
-                <polygon points="155.5,166 157,96 160,86 163,96 164.5,166" fill="var(--hand-hour)"/>
-                <line x1="160" y1="146" x2="160" y2="104" stroke="var(--accent-lume)" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-              </g>
-
-              <g id="minuteHandGroupB" class="hand-hit" data-watch="B" data-hand="minute" transform="rotate(0 160 160)">
-                <line x1="160" y1="170" x2="160" y2="48" stroke="transparent" stroke-width="22" stroke-linecap="round"/>
-                <polygon points="156.5,168 158,62 160,48 162,62 163.5,168" fill="var(--hand-minute)"/>
-                <line x1="160" y1="144" x2="160" y2="66" stroke="var(--accent-brass)" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
-              </g>
-
-              <g id="secondHandGroupB" transform="rotate(0 160 160)">
-                <line x1="160" y1="184" x2="160" y2="44" stroke="var(--hand-second)" stroke-width="1.4" stroke-linecap="round"/>
-                <circle cx="160" cy="180" r="3" fill="var(--hand-second)"/>
-              </g>
-
-              <!-- Center Pinion -->
-              <circle cx="160" cy="160" r="6.5" fill="var(--case-outer)" stroke="var(--case-rim)" stroke-width="1.2"/>
-              <circle cx="160" cy="160" r="2.5" fill="var(--accent-brass)"/>
-            </svg>
-
-            <button type="button" class="watch-crown" data-reset-now aria-label="Reset Watch B to current live time">
-              <span class="watch-crown-label">Reset Now</span>
-            </button>
-          </div>
-
-          <div class="watch-digital">
-            <div class="digital-time-row">
-              <span class="digital-time mono" id="digitalTimeB">12:00 AM</span>
-            </div>
-            <div class="digital-date">
-              <span id="digitalDateB">Sat, Dec 5, 2026</span>
-            </div>
-          </div>
-        </article>
-      </div>
         </section>
 
         <!-- TOOL 02: Formatters & Java JAXB Flow Beautifier -->
@@ -2126,22 +2279,26 @@
               </div>
               <h1 class="tool-title">Formatters &amp; Java JAXB Flow Beautifier</h1>
               <p class="tool-subtitle">
-                One-click access to daily formatters plus an offline beautifier for Java classes, JAXB annotations, and embedded XML flows.
+                One-click access to daily formatters plus an offline beautifier for Java classes, JAXB annotations, and
+                embedded XML flows.
               </p>
             </div>
           </div>
 
           <!-- Bookmarked External Formatters -->
           <div class="ext-links-row" aria-label="External Formatter Links">
-            <a href="https://jsonformatter.org/curl-formatter" target="_blank" rel="noopener noreferrer" class="ext-pill">
+            <a href="https://jsonformatter.org/curl-formatter" target="_blank" rel="noopener noreferrer"
+              class="ext-pill">
               <span>cURL Formatter</span>
               <span class="ext-pill-host">jsonformatter.org ↗</span>
             </a>
-            <a href="https://jsonformatter.org/java-formatter" target="_blank" rel="noopener noreferrer" class="ext-pill">
+            <a href="https://jsonformatter.org/java-formatter" target="_blank" rel="noopener noreferrer"
+              class="ext-pill">
               <span>Java Formatter</span>
               <span class="ext-pill-host">jsonformatter.org ↗</span>
             </a>
-            <a href="https://jsonformatter.org/xml-formatter" target="_blank" rel="noopener noreferrer" class="ext-pill">
+            <a href="https://jsonformatter.org/xml-formatter" target="_blank" rel="noopener noreferrer"
+              class="ext-pill">
               <span>XML Formatter</span>
               <span class="ext-pill-host">jsonformatter.org ↗</span>
             </a>
@@ -2149,11 +2306,13 @@
               <span>JSON Formatter</span>
               <span class="ext-pill-host">jsonformatter.org ↗</span>
             </a>
-            <a href="https://www.dpriver.com/pp/sqlformat.htm" target="_blank" rel="noopener noreferrer" class="ext-pill">
+            <a href="https://www.dpriver.com/pp/sqlformat.htm" target="_blank" rel="noopener noreferrer"
+              class="ext-pill">
               <span>SQL Formatter</span>
               <span class="ext-pill-host">dpriver.com ↗</span>
             </a>
-            <button type="button" class="ext-pill" id="jaxbToggleBtn" aria-expanded="false" aria-controls="jaxbBeautifierPanel">
+            <button type="button" class="ext-pill" id="jaxbToggleBtn" aria-expanded="false"
+              aria-controls="jaxbBeautifierPanel">
               <span>JAXB Flow Formatter</span>
               <span class="ext-pill-host" id="jaxbToggleState">local ▾</span>
             </button>
@@ -2161,78 +2320,76 @@
 
           <!-- Toggleable JAXB Flow Beautifier -->
           <div class="jaxb-panel" id="jaxbBeautifierPanel" hidden>
-          <!-- JAXB Flow Beautifier Controls -->
-          <div class="tool-bar">
-            <div class="toolbar-controls">
-              <div class="segmented" role="group" aria-label="JAXB formatter mode">
-                <button type="button" class="seg-btn active" data-fmt-mode="auto">Auto (Java + XML)</button>
-                <button type="button" class="seg-btn" data-fmt-mode="xml">XML Only</button>
-                <button type="button" class="seg-btn" data-fmt-mode="java">Java Only</button>
-              </div>
-              <div class="segmented" role="group" aria-label="Indentation size">
-                <button type="button" class="seg-btn active" data-fmt-indent="2">2sp</button>
-                <button type="button" class="seg-btn" data-fmt-indent="4">4sp</button>
-                <button type="button" class="seg-btn" data-fmt-indent="tab">Tab</button>
-              </div>
-              <label class="check-label" title="Unescape quoted Java XML strings like &quot;&lt;tag&gt;...&quot; + &quot;...&quot;">
-                <input type="checkbox" id="fmtUnwrapStrings" checked>
-                <span>Unwrap quoted XML</span>
-              </label>
-            </div>
-
-            <div class="toolbar-controls">
-              <button type="button" class="btn-compact" id="fmtSampleBtn">Load Sample</button>
-              <button type="button" class="btn-compact btn-brass" id="fmtRunBtn">Beautify</button>
-              <button type="button" class="btn-compact" id="fmtCopyBtn">Copy Output</button>
-              <button type="button" class="btn-compact" id="fmtClearBtn">Clear</button>
-            </div>
-          </div>
-
-          <div class="formatter-grid">
-            <div class="pane-card">
-              <div class="pane-head">
-                <span class="mono">INPUT · Java / JAXB / XML Flow</span>
-                <span class="kbd">⌘/Ctrl + ↵</span>
-              </div>
-              <textarea
-                class="pane-textarea"
-                id="fmtInput"
-                spellcheck="false"
-                placeholder="Paste a Java JAXB class, SOAP/XML payload, or Java flow containing XML strings..."
-                aria-label="Raw Java or JAXB XML input"
-              ></textarea>
-              <div class="pane-status mono" id="fmtInputMeta">0 chars · 0 lines</div>
-            </div>
-
-            <div id="fmtOutputAnchor" hidden></div>
-            <div class="pane-card" id="fmtOutputCard">
-              <div class="pane-head">
-                <span class="mono">OUTPUT</span>
-                <div class="toolbar-controls">
-                  <div class="segmented" role="group" aria-label="Output view type">
-                    <button type="button" class="seg-btn active" data-fmt-outview="text">Text</button>
-                    <button type="button" class="seg-btn" data-fmt-outview="java">Java Only</button>
-                    <button type="button" class="seg-btn" data-fmt-outview="graph">Flow Graph</button>
-                  </div>
-                  <button type="button" class="nudge-btn" id="fmtUseOutputBtn" title="Send formatted output back to input">Use as Input</button>
-                  <button type="button" class="nudge-btn" id="fmtExpandBtn" title="Open output in expanded modal">Expand ⤢</button>
+            <!-- JAXB Flow Beautifier Controls -->
+            <div class="tool-bar">
+              <div class="toolbar-controls">
+                <div class="segmented" role="group" aria-label="JAXB formatter mode">
+                  <button type="button" class="seg-btn active" data-fmt-mode="auto">Auto (Java + XML)</button>
+                  <button type="button" class="seg-btn" data-fmt-mode="xml">XML Only</button>
+                  <button type="button" class="seg-btn" data-fmt-mode="java">Java Only</button>
                 </div>
+                <div class="segmented" role="group" aria-label="Indentation size">
+                  <button type="button" class="seg-btn active" data-fmt-indent="2">2sp</button>
+                  <button type="button" class="seg-btn" data-fmt-indent="4">4sp</button>
+                  <button type="button" class="seg-btn" data-fmt-indent="tab">Tab</button>
+                </div>
+                <label class="check-label"
+                  title="Unescape quoted Java XML strings like &quot;&lt;tag&gt;...&quot; + &quot;...&quot;">
+                  <input type="checkbox" id="fmtUnwrapStrings" checked>
+                  <span>Unwrap quoted XML</span>
+                </label>
               </div>
-              <div
-                class="code-out"
-                id="fmtOutput"
-                tabindex="0"
-                aria-label="Syntax-highlighted beautified output"
-              ><div class="graph-empty">Beautified Java &amp; XML output appears here...</div></div>
-              <div class="java-only-view" id="fmtJavaView" hidden aria-label="Extracted Java programs view">
-                <div class="graph-empty">Paste XML/JAXB with Java classes and click <strong>Beautify</strong> to inspect Java code.</div>
+
+              <div class="toolbar-controls">
+                <button type="button" class="btn-compact" id="fmtSampleBtn">Load Sample</button>
+                <button type="button" class="btn-compact btn-brass" id="fmtRunBtn">Beautify</button>
+                <button type="button" class="btn-compact" id="fmtCopyBtn">Copy Output</button>
+                <button type="button" class="btn-compact" id="fmtClearBtn">Clear</button>
               </div>
-              <div class="graph-view" id="fmtGraphView" hidden aria-label="Graphical JAXB flow view">
-                <div class="graph-empty">Paste Java/JAXB or XML and click <strong>Beautify</strong> to see the flow diagram.</div>
-              </div>
-              <div class="pane-status mono" id="fmtStatus">Ready</div>
             </div>
-          </div>
+
+            <div class="formatter-grid">
+              <div class="pane-card">
+                <div class="pane-head">
+                  <span class="mono">INPUT · Java / JAXB / XML Flow</span>
+                  <span class="kbd">⌘/Ctrl + ↵</span>
+                </div>
+                <textarea class="pane-textarea" id="fmtInput" spellcheck="false"
+                  placeholder="Paste a Java JAXB class, SOAP/XML payload, or Java flow containing XML strings..."
+                  aria-label="Raw Java or JAXB XML input"></textarea>
+                <div class="pane-status mono" id="fmtInputMeta">0 chars · 0 lines</div>
+              </div>
+
+              <div id="fmtOutputAnchor" hidden></div>
+              <div class="pane-card" id="fmtOutputCard">
+                <div class="pane-head">
+                  <span class="mono">OUTPUT</span>
+                  <div class="toolbar-controls">
+                    <div class="segmented" role="group" aria-label="Output view type">
+                      <button type="button" class="seg-btn active" data-fmt-outview="text">Text</button>
+                      <button type="button" class="seg-btn" data-fmt-outview="java">Java Only</button>
+                      <button type="button" class="seg-btn" data-fmt-outview="graph">Flow Graph</button>
+                    </div>
+                    <button type="button" class="nudge-btn" id="fmtUseOutputBtn"
+                      title="Send formatted output back to input">Use as Input</button>
+                    <button type="button" class="nudge-btn" id="fmtExpandBtn"
+                      title="Open output in expanded modal">Expand ⤢</button>
+                  </div>
+                </div>
+                <div class="code-out" id="fmtOutput" tabindex="0" aria-label="Syntax-highlighted beautified output">
+                  <div class="graph-empty">Beautified Java &amp; XML output appears here...</div>
+                </div>
+                <div class="java-only-view" id="fmtJavaView" hidden aria-label="Extracted Java programs view">
+                  <div class="graph-empty">Paste XML/JAXB with Java classes and click <strong>Beautify</strong> to
+                    inspect Java code.</div>
+                </div>
+                <div class="graph-view" id="fmtGraphView" hidden aria-label="Graphical JAXB flow view">
+                  <div class="graph-empty">Paste Java/JAXB or XML and click <strong>Beautify</strong> to see the flow
+                    diagram.</div>
+                </div>
+                <div class="pane-status mono" id="fmtStatus">Ready</div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -2245,7 +2402,8 @@
               </div>
               <h1 class="tool-title">grep &amp; zgrep Multi-Log Command Builder</h1>
               <p class="tool-subtitle">
-                Two ready-to-copy commands for searching across plain and gzipped log files case-insensitively with asterisk (<code>*</code>) globs.
+                Two ready-to-copy commands for searching across plain and gzipped log files case-insensitively with
+                asterisk (<code>*</code>) globs.
               </p>
             </div>
             <button type="button" class="btn-compact btn-brass" id="grepCopyBothBtn">Copy Both Lines</button>
@@ -2254,22 +2412,28 @@
           <div class="grep-inputs">
             <div class="field-box">
               <label for="grepPatternInput">Search Text / Pattern</label>
-              <input type="text" class="nl-input" id="grepPatternInput" value="exception" placeholder="e.g. OrderId_9941 or timeout|refused" autocomplete="off">
+              <input type="text" class="nl-input" id="grepPatternInput" value="exception"
+                placeholder="e.g. OrderId_9941 or timeout|refused" autocomplete="off">
             </div>
             <div class="field-box">
               <label for="grepGlobInput">Log File Glob (use * for multiple logs)</label>
-              <input type="text" class="nl-input" id="grepGlobInput" value="app*.log" placeholder="e.g. * or app*.log or /var/log/svc*.log" autocomplete="off">
+              <input type="text" class="nl-input" id="grepGlobInput" value="app*.log"
+                placeholder="e.g. * or app*.log or /var/log/svc*.log" autocomplete="off">
             </div>
           </div>
 
           <div class="flag-bar">
             <div class="flag-group" aria-label="grep flags">
-              <button type="button" class="flag-chip active" data-grep-flag="i" title="Case-insensitive search">-i ignore-case</button>
+              <button type="button" class="flag-chip active" data-grep-flag="i" title="Case-insensitive search">-i
+                ignore-case</button>
               <button type="button" class="flag-chip" data-grep-flag="n" title="Show line numbers">-n line-num</button>
-              <button type="button" class="flag-chip" data-grep-flag="H" title="Always print filename">-H filename</button>
-              <button type="button" class="flag-chip" data-grep-flag="r" title="Search directories recursively">-r recursive</button>
+              <button type="button" class="flag-chip" data-grep-flag="H" title="Always print filename">-H
+                filename</button>
+              <button type="button" class="flag-chip" data-grep-flag="r" title="Search directories recursively">-r
+                recursive</button>
               <button type="button" class="flag-chip" data-grep-flag="E" title="Extended regex (a|b)">-E regex</button>
-              <button type="button" class="flag-chip" data-grep-flag="C" title="3 lines of surrounding context">-C 3 context</button>
+              <button type="button" class="flag-chip" data-grep-flag="C" title="3 lines of surrounding context">-C 3
+                context</button>
             </div>
 
             <div class="flag-group" aria-label="Quick glob presets">
@@ -2285,7 +2449,8 @@
                 <div class="cmd-line-label mono">
                   <span>Line 1 · Plain Logs (grep)</span>
                 </div>
-                <code class="cmd-line-code" id="grepLineOut" title="Click to copy grep command">grep -i "exception" app*.log</code>
+                <code class="cmd-line-code" id="grepLineOut"
+                  title="Click to copy grep command">grep -i "exception" app*.log</code>
               </div>
               <button type="button" class="btn-compact" id="copyGrepBtn">Copy</button>
             </div>
@@ -2295,7 +2460,8 @@
                 <div class="cmd-line-label mono">
                   <span>Line 2 · Compressed Logs (zgrep)</span>
                 </div>
-                <code class="cmd-line-code" id="zgrepLineOut" title="Click to copy zgrep command">zgrep -i "exception" app*.log*.gz</code>
+                <code class="cmd-line-code" id="zgrepLineOut"
+                  title="Click to copy zgrep command">zgrep -i "exception" app*.log*.gz</code>
               </div>
               <button type="button" class="btn-compact" id="copyZgrepBtn">Copy</button>
             </div>
@@ -2306,168 +2472,221 @@
       </div>
     </section>
 
-    <!-- Streamlined Engineering Portfolio -->
-    <div class="portfolio-sections">
-      <!-- 01. Open Source -->
-      <section id="opensource">
-        <div class="section-header">
-          <span class="section-num">01.</span>
-          <h2 class="section-title">Open Source Contributions</h2>
-          <span class="section-line"></span>
+    <!-- About Me & Contact Me Dock -->
+    <section class="profile-dock" aria-label="About and Contact">
+      <div class="profile-actions">
+        <button type="button" class="ext-pill" id="aboutToggleBtn" aria-expanded="false"
+          aria-controls="aboutPortfolioPanel">
+          <span>About Me</span>
+          <span class="ext-pill-host" id="aboutToggleState">profile ▾</span>
+        </button>
+        <button type="button" class="ext-pill" id="contactToggleBtn" aria-expanded="false" aria-controls="contactPanel">
+          <span>Contact Me</span>
+          <span class="ext-pill-host" id="contactToggleState">links ▾</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Contact Details -->
+      <div class="contact-panel" id="contactPanel" hidden>
+        <p class="about-bio" style="margin-bottom:0;">
+          <strong>Abhideep Das</strong> — Backend Engineer (Java, Spring Boot, REST APIs, PostgreSQL, System Design).
+          Reach out via email or any of the profiles below:
+        </p>
+        <div class="contact-grid">
+          <a href="mailto:abhideepd@gmail.com" class="about-link-btn primary">abhideepd@gmail.com ↗</a>
+          <button type="button" class="about-link-btn" id="copyEmailInlineBtn">Copy Email</button>
+          <a href="https://drive.google.com/file/d/1LaNCUHdzn3MVPCTTT6gImOeOMr2csz-Q/view?usp=sharing" target="_blank"
+            rel="noopener" class="about-link-btn">Resume PDF ↗</a>
+          <a href="https://github.com/abhideepd" target="_blank" rel="noopener" class="about-link-btn">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/imabhideep/" target="_blank" rel="noopener"
+            class="about-link-btn">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/IMABHIDEEP/" target="_blank" rel="noopener" class="about-link-btn">LeetCode
+            ↗</a>
+          <a href="https://www.hackerrank.com/profile/abhideepd" target="_blank" rel="noopener"
+            class="about-link-btn">HackerRank ↗</a>
+          <a href="https://x.com/BHIDEEP" target="_blank" rel="noopener" class="about-link-btn">Twitter / X ↗</a>
+          <a href="https://abhideepd.github.io/myBlog/" target="_blank" rel="noopener" class="about-link-btn">myBlog
+            ↗</a>
         </div>
+      </div>
 
-        <div class="cards-grid">
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <h3 class="card-title">Angular (angular/angular)</h3>
-                <span class="badge-merged">Merged PRs</span>
-              </div>
-              <p class="card-desc">
-                Contributed to the core Angular framework repository—navigating a large monorepo with clean commit history, defensive tests, and thorough PR reviews.
-              </p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/angular/angular/pulls?q=is%3Apr+is%3Aclosed+author%3Aabhideepd" target="_blank" rel="noopener" class="card-link">View Merged PRs ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <h3 class="card-title">USACO Guide</h3>
-                <span class="badge-merged">Merged PRs</span>
-              </div>
-              <p class="card-desc">
-                Contributed fixes and improvements to the USACO Guide project, a widely used competitive programming and algorithms resource.
-              </p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/cpinitiative/usaco-guide/pulls?q=is%3Apr+is%3Aclosed+author%3Aabhideepd" target="_blank" rel="noopener" class="card-link">View Merged PRs ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 02. Projects -->
-      <section id="projects">
-        <div class="section-header">
-          <span class="section-num">02.</span>
-          <h2 class="section-title">Projects &amp; Utilities</h2>
-          <span class="section-line"></span>
-        </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <h3 class="card-title">typemint</h3>
-              </div>
-              <p class="card-desc">
-                Custom touch-typing engine and analytics platform with granular word/character speed and accuracy tracking plus targeted practice for weak keystrokes.
-              </p>
-              <div class="tag-row">
-                <span class="tag">JavaScript</span>
-                <span class="tag">Analytics</span>
-                <span class="tag">HTML5/CSS3</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a href="https://abhideepd.github.io/typemint/" target="_blank" rel="noopener" class="card-link">Live App ↗</a>
-              <a href="https://github.com/abhideepd/typemint" target="_blank" rel="noopener" class="card-link">GitHub Repo ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <h3 class="card-title">n × n Tic-Tac-Toe</h3>
-              </div>
-              <p class="card-desc">
-                Arbitrary-board-size (n × n) Tic-Tac-Toe engine supporting three interactive modes: Player vs Player, Player vs Computer AI, and Computer vs Computer simulation.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Algorithms</span>
-                <span class="tag">Game AI</span>
-                <span class="tag">JavaScript</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a href="https://abhideepd.github.io/Tic-Tac-Toe/" target="_blank" rel="noopener" class="card-link">Live App ↗</a>
-              <a href="https://github.com/abhideepd/Tic-Tac-Toe" target="_blank" rel="noopener" class="card-link">GitHub Repo ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <h3 class="card-title">myBlog Engine</h3>
-              </div>
-              <p class="card-desc">
-                Lightweight, minimal Markdown blog engine powered by Python and Flask—built as a distraction-free personal writing platform.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Python</span>
-                <span class="tag">Flask</span>
-                <span class="tag">Markdown</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a href="https://abhideepd.github.io/myBlog/" target="_blank" rel="noopener" class="card-link">Live Blog ↗</a>
-              <a href="https://github.com/abhideepd/myBlog" target="_blank" rel="noopener" class="card-link">GitHub Repo ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 03. Tech Stack -->
-      <section id="stack">
-        <div class="section-header">
-          <span class="section-num">03.</span>
-          <h2 class="section-title">Tech Stack &amp; Capabilities</h2>
-          <span class="section-line"></span>
-        </div>
-
-        <div class="stack-box">
-          <div class="filter-row">
-            <button type="button" class="filter-btn active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="backend">Backend &amp; Languages</button>
-            <button type="button" class="filter-btn" data-filter="db">Databases &amp; Tools</button>
-            <button type="button" class="filter-btn" data-filter="concepts">Architecture &amp; Core</button>
+      <!-- Streamlined Engineering Portfolio (Shown on About Me click) -->
+      <div class="portfolio-sections" id="aboutPortfolioPanel" hidden>
+        <!-- 01. Open Source -->
+        <section id="opensource">
+          <div class="section-header">
+            <span class="section-num">01.</span>
+            <h2 class="section-title">Open Source Contributions</h2>
+            <span class="section-line"></span>
           </div>
 
-          <div class="skills-wrap" id="skillsGrid">
-            <span class="skill-pill" data-category="backend">Java</span>
-            <span class="skill-pill" data-category="backend">Spring Boot</span>
-            <span class="skill-pill" data-category="backend">REST APIs</span>
-            <span class="skill-pill" data-category="backend">Python</span>
-            <span class="skill-pill" data-category="backend">JavaScript</span>
+          <div class="cards-grid">
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <h3 class="card-title">Angular (angular/angular)</h3>
+                  <span class="badge-merged">Merged PRs</span>
+                </div>
+                <p class="card-desc">
+                  Contributed to the core Angular framework repository—navigating a large monorepo with clean commit
+                  history, defensive tests, and thorough PR reviews.
+                </p>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/angular/angular/pulls?q=is%3Apr+is%3Aclosed+author%3Aabhideepd"
+                  target="_blank" rel="noopener" class="card-link">View Merged PRs ↗</a>
+              </div>
+            </article>
 
-            <span class="skill-pill" data-category="db">PostgreSQL</span>
-            <span class="skill-pill" data-category="db">MySQL</span>
-            <span class="skill-pill" data-category="db">Docker</span>
-            <span class="skill-pill" data-category="db">Maven</span>
-            <span class="skill-pill" data-category="db">Git &amp; GitHub</span>
-            <span class="skill-pill" data-category="db">Postman</span>
-
-            <span class="skill-pill" data-category="concepts">System Design</span>
-            <span class="skill-pill" data-category="concepts">Multithreading &amp; Concurrency</span>
-            <span class="skill-pill" data-category="concepts">Data Structures &amp; Algorithms</span>
-            <span class="skill-pill" data-category="concepts">OOP &amp; Clean Architecture</span>
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <h3 class="card-title">USACO Guide</h3>
+                  <span class="badge-merged">Merged PRs</span>
+                </div>
+                <p class="card-desc">
+                  Contributed fixes and improvements to the USACO Guide project, a widely used competitive programming
+                  and algorithms resource.
+                </p>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/cpinitiative/usaco-guide/pulls?q=is%3Apr+is%3Aclosed+author%3Aabhideepd"
+                  target="_blank" rel="noopener" class="card-link">View Merged PRs ↗</a>
+              </div>
+            </article>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+
+        <!-- 02. Projects -->
+        <section id="projects">
+          <div class="section-header">
+            <span class="section-num">02.</span>
+            <h2 class="section-title">Personal Projects</h2>
+            <span class="section-line"></span>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <h3 class="card-title">typemint</h3>
+                </div>
+                <p class="card-desc">
+                  Custom touch-typing engine and analytics platform with granular word/character speed and accuracy
+                  tracking plus targeted practice for weak keystrokes.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Analytics</span>
+                  <span class="tag">HTML5/CSS3</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a href="https://abhideepd.github.io/typemint/" target="_blank" rel="noopener" class="card-link">Live
+                  App ↗</a>
+                <a href="https://github.com/abhideepd/typemint" target="_blank" rel="noopener" class="card-link">GitHub
+                  Repo ↗</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <h3 class="card-title">n × n Tic-Tac-Toe</h3>
+                </div>
+                <p class="card-desc">
+                  Arbitrary-board-size (n × n) Tic-Tac-Toe engine supporting three interactive modes: Player vs Player,
+                  Player vs Computer AI, and Computer vs Computer simulation.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">Algorithms</span>
+                  <span class="tag">Game AI</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a href="https://abhideepd.github.io/Tic-Tac-Toe/" target="_blank" rel="noopener" class="card-link">Live
+                  App ↗</a>
+                <a href="https://github.com/abhideepd/Tic-Tac-Toe" target="_blank" rel="noopener"
+                  class="card-link">GitHub Repo ↗</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <h3 class="card-title">myBlog Engine</h3>
+                </div>
+                <p class="card-desc">
+                  Lightweight, minimal Markdown blog engine powered by Python and Flask—built as a distraction-free
+                  personal writing platform.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">Flask</span>
+                  <span class="tag">Markdown</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a href="https://abhideepd.github.io/myBlog/" target="_blank" rel="noopener" class="card-link">Live Blog
+                  ↗</a>
+                <a href="https://github.com/abhideepd/myBlog" target="_blank" rel="noopener" class="card-link">GitHub
+                  Repo ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 03. Tech Stack -->
+        <section id="stack">
+          <div class="section-header">
+            <span class="section-num">03.</span>
+            <h2 class="section-title">Tech Stack &amp; Capabilities</h2>
+            <span class="section-line"></span>
+          </div>
+
+          <div class="stack-box">
+            <div class="filter-row">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="backend">Backend &amp; Languages</button>
+              <button type="button" class="filter-btn" data-filter="db">Databases &amp; Tools</button>
+              <button type="button" class="filter-btn" data-filter="concepts">Architecture &amp; Core</button>
+            </div>
+
+            <div class="skills-wrap" id="skillsGrid">
+              <span class="skill-pill" data-category="backend">Java</span>
+              <span class="skill-pill" data-category="backend">Spring Boot</span>
+              <span class="skill-pill" data-category="backend">REST APIs</span>
+              <span class="skill-pill" data-category="backend">Python</span>
+              <span class="skill-pill" data-category="backend">JavaScript</span>
+
+              <span class="skill-pill" data-category="db">PostgreSQL</span>
+              <span class="skill-pill" data-category="db">MySQL</span>
+              <span class="skill-pill" data-category="db">Docker</span>
+              <span class="skill-pill" data-category="db">Maven</span>
+              <span class="skill-pill" data-category="db">Git &amp; GitHub</span>
+              <span class="skill-pill" data-category="db">Postman</span>
+
+              <span class="skill-pill" data-category="concepts">System Design</span>
+              <span class="skill-pill" data-category="concepts">Multithreading &amp; Concurrency</span>
+              <span class="skill-pill" data-category="concepts">Data Structures &amp; Algorithms</span>
+              <span class="skill-pill" data-category="concepts">OOP &amp; Clean Architecture</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-inner">
-        <span>&copy; 2026 Abhideep Das · Built with zero dependencies</span>
+        <span>&copy; 2026 Abhideep Das</span>
         <ul class="footer-links">
           <li><a href="mailto:abhideepd@gmail.com">Email</a></li>
-          <li><a href="https://drive.google.com/file/d/1LaNCUHdzn3MVPCTTT6gImOeOMr2csz-Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="https://drive.google.com/file/d/1LaNCUHdzn3MVPCTTT6gImOeOMr2csz-Q/view?usp=sharing"
+              target="_blank" rel="noopener">Resume</a></li>
           <li><a href="https://github.com/abhideepd" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/imabhideep/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://leetcode.com/u/IMABHIDEEP/" target="_blank" rel="noopener">LeetCode</a></li>
@@ -2488,17 +2707,25 @@
       </div>
       <div class="dialog-body">
         <p class="about-bio">
-          I'm <strong>Abhideep Das</strong>, a Backend Engineer focused on <strong>Java, Spring Boot, REST APIs, PostgreSQL, and System Design</strong>. I enjoy building practical tools, contributing to open-source ecosystems like <strong>Angular</strong> and <strong>USACO Guide</strong>, and solving hard engineering problems with clean, maintainable code.
+          I'm <strong>Abhideep Das</strong>, a Backend Engineer focused on <strong>Java, Spring Boot, REST APIs,
+            PostgreSQL, and System Design</strong>. I enjoy building practical tools, contributing to open-source
+          ecosystems like <strong>Angular</strong> and <strong>USACO Guide</strong>, and solving hard engineering
+          problems with clean, maintainable code.
         </p>
 
         <div class="about-links">
-          <a href="https://drive.google.com/file/d/1LaNCUHdzn3MVPCTTT6gImOeOMr2csz-Q/view?usp=sharing" target="_blank" rel="noopener" class="about-link-btn primary">Resume PDF ↗</a>
+          <a href="https://drive.google.com/file/d/1LaNCUHdzn3MVPCTTT6gImOeOMr2csz-Q/view?usp=sharing" target="_blank"
+            rel="noopener" class="about-link-btn primary">Resume PDF ↗</a>
           <a href="https://github.com/abhideepd" target="_blank" rel="noopener" class="about-link-btn">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/imabhideep/" target="_blank" rel="noopener" class="about-link-btn">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/imabhideep/" target="_blank" rel="noopener"
+            class="about-link-btn">LinkedIn ↗</a>
           <button type="button" class="about-link-btn" id="copyEmailModalBtn">Copy Email</button>
-          <a href="https://leetcode.com/u/IMABHIDEEP/" target="_blank" rel="noopener" class="about-link-btn">LeetCode ↗</a>
-          <a href="https://www.hackerrank.com/profile/abhideepd" target="_blank" rel="noopener" class="about-link-btn">HackerRank ↗</a>
-          <a href="https://abhideepd.github.io/myBlog/" target="_blank" rel="noopener" class="about-link-btn">myBlog ↗</a>
+          <a href="https://leetcode.com/u/IMABHIDEEP/" target="_blank" rel="noopener" class="about-link-btn">LeetCode
+            ↗</a>
+          <a href="https://www.hackerrank.com/profile/abhideepd" target="_blank" rel="noopener"
+            class="about-link-btn">HackerRank ↗</a>
+          <a href="https://abhideepd.github.io/myBlog/" target="_blank" rel="noopener" class="about-link-btn">myBlog
+            ↗</a>
           <a href="https://x.com/BHIDEEP" target="_blank" rel="noopener" class="about-link-btn">Twitter / X ↗</a>
         </div>
       </div>
@@ -2513,7 +2740,8 @@
         <button type="button" class="btn-compact" data-close-dialog="tzDialog">Esc</button>
       </div>
       <div class="modal-search-bar">
-        <input type="text" class="modal-search-input" id="tzSearchInput" placeholder="Search city, country, or IANA zone (e.g. Tokyo, IST, America/New_York)..." autocomplete="off">
+        <input type="text" class="modal-search-input" id="tzSearchInput"
+          placeholder="Search city, country, or IANA zone (e.g. Tokyo, IST, America/New_York)..." autocomplete="off">
       </div>
       <ul class="modal-list" id="tzList"></ul>
       <div class="modal-footer">
@@ -2527,7 +2755,8 @@
   <dialog id="cmdDialog" aria-label="Command Palette">
     <div class="dialog-shell">
       <div class="modal-search-bar">
-        <input type="text" class="modal-search-input" id="cmdSearchInput" placeholder="Type a command or jump to section..." autocomplete="off">
+        <input type="text" class="modal-search-input" id="cmdSearchInput"
+          placeholder="Type a command or jump to section..." autocomplete="off">
       </div>
       <ul class="modal-list" id="cmdList"></ul>
       <div class="modal-footer">
@@ -2576,7 +2805,7 @@
       }
 
       function copyText(text, toastMsg) {
-        navigator.clipboard?.writeText(text).catch(() => {});
+        navigator.clipboard?.writeText(text).catch(() => { });
         if (toastMsg) showToast(toastMsg);
       }
 
@@ -2770,6 +2999,45 @@
         copyText('abhideepd@gmail.com', 'Copied abhideepd@gmail.com');
       });
 
+      const aboutToggleBtn = document.getElementById('aboutToggleBtn');
+      const aboutToggleState = document.getElementById('aboutToggleState');
+      const aboutPortfolioPanel = document.getElementById('aboutPortfolioPanel');
+      const contactToggleBtn = document.getElementById('contactToggleBtn');
+      const contactToggleState = document.getElementById('contactToggleState');
+      const contactPanel = document.getElementById('contactPanel');
+
+      function setAboutOpen(open) {
+        aboutPortfolioPanel.hidden = !open;
+        aboutToggleBtn.classList.toggle('active', open);
+        aboutToggleBtn.setAttribute('aria-expanded', String(open));
+        aboutToggleState.textContent = open ? 'profile ▴' : 'profile ▾';
+      }
+
+      function setContactOpen(open) {
+        contactPanel.hidden = !open;
+        contactToggleBtn.classList.toggle('active', open);
+        contactToggleBtn.setAttribute('aria-expanded', String(open));
+        contactToggleState.textContent = open ? 'links ▴' : 'links ▾';
+      }
+
+      function openAboutAndScroll(sectionId) {
+        setAboutOpen(true);
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      aboutToggleBtn.addEventListener('click', () => setAboutOpen(aboutPortfolioPanel.hidden));
+      contactToggleBtn.addEventListener('click', () => setContactOpen(contactPanel.hidden));
+      document.getElementById('copyEmailInlineBtn').addEventListener('click', () => {
+        copyText('abhideepd@gmail.com', 'Copied abhideepd@gmail.com');
+      });
+
+      document.querySelectorAll('.nav-links a[href="#opensource"], .nav-links a[href="#projects"], .nav-links a[href="#stack"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          openAboutAndScroll(link.getAttribute('href').slice(1));
+        });
+      });
+
       // =========================================================================
       // TOOL 01: DUAL CHRONO TIMEZONE WORKBENCH
       // =========================================================================
@@ -2900,6 +3168,17 @@
         };
       }
 
+      function zonedWallClockToEpoch(year, monthNum, dayNum, hour, minute, tz) {
+        let guess = Date.UTC(year, monthNum - 1, dayNum, hour, minute, 0, 0);
+        for (let i = 0; i < 2; i++) {
+          const p = getZonedParts(guess, tz);
+          const targetWall = Date.UTC(year, monthNum - 1, dayNum, hour, minute, 0, 0);
+          const gotWall = Date.UTC(p.year, p.monthNum - 1, p.dayNum, p.hour, p.minute, 0, 0);
+          guess += targetWall - gotWall;
+        }
+        return guess;
+      }
+
       // ---------- Application State ----------
       const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
       const defaultTzB = localTz === 'America/New_York' ? 'Asia/Kolkata' : 'America/New_York';
@@ -2980,10 +3259,12 @@
 
       // ---------- DOM Elements ----------
       const els = {
+        dateInput: document.getElementById('chronoDateInput'),
         utcTimeDisplay: document.getElementById('utcTimeDisplay'),
         utcDateDisplay: document.getElementById('utcDateDisplay'),
         diffDisplay: document.getElementById('diffDisplay'),
         diffNote: document.getElementById('diffNote'),
+        epochSecDisplay: document.getElementById('epochSecDisplay'),
         watches: {
           A: {
             svg: document.getElementById('watchSvgA'),
@@ -3049,8 +3330,8 @@
         w.secondHand.setAttribute('opacity', state.isLive ? '1' : '0.45');
         w.subHand.setAttribute('transform', `rotate(${subAngle.toFixed(2)} 160 218)`);
 
-        // Daylight vs Night dial tint
-        const isDay = p.hour >= 6 && p.hour < 18;
+        // Flip light (AM: 00:00-11:59) vs dark (PM: 12:00-23:59) at 12
+        const isDay = p.hour < 12;
         w.svg.classList.toggle('is-night', !isDay);
         w.gradStop1.setAttribute('stop-color', isDay ? 'var(--dial-day)' : 'var(--dial-night)');
         w.gradStop2.setAttribute('stop-color', isDay ? 'var(--dial-ring)' : 'var(--dial-night)');
@@ -3082,9 +3363,14 @@
         const pA = renderWatch('A', state.tzA);
         const pB = renderWatch('B', state.tzB);
 
+        if (els.dateInput && document.activeElement !== els.dateInput) {
+          els.dateInput.value = `${pA.year}-${String(pA.monthNum).padStart(2, '0')}-${pA.dayStr}`;
+        }
+
         const utc = getZonedParts(state.epochMs, 'UTC');
         els.utcTimeDisplay.textContent = `${utc.hour12}:${String(utc.minute).padStart(2, '0')} ${utc.ampm}`;
         els.utcDateDisplay.textContent = `${utc.weekdayTitle}, ${utc.monthTitle} ${utc.dayNum}`;
+        els.epochSecDisplay.textContent = String(Math.floor(state.epochMs / 1000));
 
         const diffMin = pA.offsetMinutes - pB.offsetMinutes;
         const absMin = Math.abs(diffMin);
@@ -3211,6 +3497,28 @@
         copyText(str, `Copied: ${str}`);
       });
 
+      document.getElementById('copyEpochSecBtn').addEventListener('click', () => {
+        const sec = String(Math.floor(state.epochMs / 1000));
+        copyText(sec, `Copied epoch (s): ${sec}`);
+      });
+
+      document.getElementById('copyEpochMsBtn').addEventListener('click', () => {
+        const ms = String(state.epochMs);
+        copyText(ms, `Copied epoch (ms): ${ms}`);
+      });
+
+      els.dateInput.addEventListener('change', () => {
+        const val = els.dateInput.value;
+        if (!val) return;
+        const [y, m, d] = val.split('-').map(Number);
+        if (!y || !m || !d) return;
+        const curA = getZonedParts(state.epochMs, state.tzA);
+        state.epochMs = zonedWallClockToEpoch(y, m, d, curA.hour, curA.minute, state.tzA);
+        state.isLive = false;
+        syncUrlState();
+        renderAll();
+      });
+
       // ---------- Timezone Picker Dialog ----------
       const tzSearchInput = document.getElementById('tzSearchInput');
       const tzList = document.getElementById('tzList');
@@ -3305,10 +3613,11 @@
           name: 'Dual Chrono',
           commands: () => [
             { label: 'Dual Chrono: Reset Watches to Live Time (Now)', kbd: 'Clock', run: () => { Workbench.switchTool('chrono'); resetToNow(); showToast('Watches synced to live time'); } },
-            { label: 'Dual Chrono: Swap Watch A & Watch B Timezones', kbd: 'Clock', run: () => { Workbench.switchTool('chrono'); [state.tzA, state.tzB] = [state.tzB, state.tzA]; syncUrlState(); renderAll(); } },
+            { label: 'Dual Chrono: Swap Watch A & Watch B Timezones', kbd: 'Clock', run: () => { Workbench.switchTool('chrono');[state.tzA, state.tzB] = [state.tzB, state.tzA]; syncUrlState(); renderAll(); } },
             { label: 'Dual Chrono: Change Watch A Timezone', kbd: 'Zone', run: () => { Workbench.switchTool('chrono'); openTzPicker('A'); } },
             { label: 'Dual Chrono: Change Watch B Timezone', kbd: 'Zone', run: () => { Workbench.switchTool('chrono'); openTzPicker('B'); } },
-            { label: 'Dual Chrono: Copy Formatted Meeting Time', kbd: 'Copy', run: () => { const s = buildSummaryString(); copyText(s, `Copied: ${s}`); } }
+            { label: 'Dual Chrono: Copy Formatted Meeting Time', kbd: 'Copy', run: () => { const s = buildSummaryString(); copyText(s, `Copied: ${s}`); } },
+            { label: 'Dual Chrono: Copy Unix Epoch (seconds)', kbd: 'Epoch', run: () => { const sec = String(Math.floor(state.epochMs / 1000)); copyText(sec, `Copied epoch (s): ${sec}`); } }
           ],
           onInit() {
             hydrateFromUrl();
@@ -3332,8 +3641,8 @@
         { label: 'Open GitHub Profile', kbd: 'abhideepd', run: () => window.open('https://github.com/abhideepd', '_blank') },
         { label: 'Open LinkedIn Profile', kbd: 'imabhideep', run: () => window.open('https://www.linkedin.com/in/imabhideep/', '_blank') },
         { label: 'Open LeetCode Profile', kbd: 'IMABHIDEEP', run: () => window.open('https://leetcode.com/u/IMABHIDEEP/', '_blank') },
-        { label: 'Jump to Open Source Contributions', kbd: 'Section', run: () => document.getElementById('opensource').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Jump to Projects & Utilities', kbd: 'Section', run: () => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Open Source Contributions', kbd: 'Section', run: () => openAboutAndScroll('opensource') },
+        { label: 'Jump to Personal Projects', kbd: 'Section', run: () => openAboutAndScroll('projects') },
         { label: 'Toggle Light / Dark Theme', kbd: 'Theme', run: () => themeBtn.click() },
         { label: 'Copy Email Address', kbd: 'Email', run: () => copyText('abhideepd@gmail.com', 'Copied abhideepd@gmail.com') }
       ];
@@ -3435,7 +3744,7 @@
 
         // Tokenize tags, comments, CDATA, processing instructions, and text nodes
         const tokens = [];
-        const tokenRe = /(<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[\s\S]*?>|<\/?[A-Za-z_][\w:.-]*(?:\s+[^<>]*?)?\/?>)/g;
+        const tokenRe = /(<!\[CDATA\[[\s\S]*?\]\]>|< !--[\s\S ]*?- ->|<\?[\s\S]*?\?>|<!DOCTYPE[\s\S]*?>|<\/?[A-Za-z_][\w:.-]*(?:\s+[^<>]*?)?\/?>)/g;
         let lastIdx = 0;
         let match;
         while ((match = tokenRe.exec(src)) !== null) {
@@ -5151,4 +5460,5 @@ public class DeadLetterHandler implements FlowStep {@Override public StepResult 
     })();
   </script>
 </body>
+
 </html>
