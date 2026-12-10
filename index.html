@@ -1898,7 +1898,7 @@
         </a>
 
         <ul class="nav-links">
-          <li><a href="#some-tools">Some Tools</a></li>
+          <li><a href="#some-tools">Nutter Tools</a></li>
           <li><a href="#opensource">Open Source</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#stack">Stack</a></li>
@@ -2005,20 +2005,22 @@
           <article class="card">
             <div>
               <div class="card-top">
-                <h3 class="card-title">typemint</h3>
+                <h3 class="card-title">duffle (rel8)</h3>
               </div>
               <p class="card-desc">
-                Custom touch-typing engine and analytics platform with granular word/character speed and accuracy tracking plus targeted practice for weak keystrokes.
+                Full-stack link-archiving PWA and Chrome extension for saving, tagging, and rediscovering posts from YouTube, Reddit, X, Instagram, Amazon, and Flipkart—built with a Spring Boot MVC backend, modular metadata extractors, JWT email-OTP auth, offline IndexedDB caching, and a community Discover feed with private-tag filtering.
               </p>
               <div class="tag-row">
-                <span class="tag">JavaScript</span>
-                <span class="tag">Analytics</span>
-                <span class="tag">HTML5/CSS3</span>
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">Angular PWA</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Docker</span>
               </div>
             </div>
             <div class="card-links">
-              <a href="https://abhideepd.github.io/typemint/" target="_blank" rel="noopener" class="card-link">Live App ↗</a>
-              <a href="https://github.com/abhideepd/typemint" target="_blank" rel="noopener" class="card-link">GitHub Repo ↗</a>
+              <a href="https://rel8.fyi" target="_blank" rel="noopener" class="card-link">Live App ↗</a>
+              <a href="https://github.com/abhideepd/duffle" target="_blank" rel="noopener" class="card-link">GitHub Repo ↗</a>
             </div>
           </article>
 
@@ -2104,16 +2106,16 @@
       </div>
     </section>
 
-    <!-- Some Tools Section -->
-    <section class="some-tools-section" id="some-tools" aria-label="Some Tools">
+    <!-- Nutter Tools Section -->
+    <section class="some-tools-section" id="some-tools" aria-label="Nutter Tools">
       <div class="profile-actions">
         <button type="button" class="ext-pill" id="toolsToggleBtn" aria-expanded="false" aria-controls="workbench">
-          <span>Some Tools</span>
+          <span>Nutter Tools</span>
           <span class="ext-pill-host" id="toolsToggleState">3 tools ▾</span>
         </button>
       </div>
 
-    <!-- Developer Tools (Shown on Some Tools click) -->
+    <!-- Developer Tools (Shown on Nutter Tools click) -->
     <section class="workbench" id="workbench" aria-label="Developer Tools" hidden>
       <p class="some-tools-note">
         Daily tools I kept needing at work—built out of laziness so I wouldn’t have to juggle ten tabs.<br>
@@ -2597,12 +2599,7 @@
 
           <div class="flag-bar">
             <div class="flag-group" aria-label="grep flags">
-              <button type="button" class="flag-chip active" data-grep-flag="i" title="Case-insensitive search">-i ignore-case</button>
-              <button type="button" class="flag-chip" data-grep-flag="n" title="Show line numbers">-n line-num</button>
-              <button type="button" class="flag-chip" data-grep-flag="H" title="Always print filename">-H filename</button>
-              <button type="button" class="flag-chip" data-grep-flag="r" title="Search directories recursively">-r recursive</button>
-              <button type="button" class="flag-chip" data-grep-flag="E" title="Extended regex (a|b)">-E regex</button>
-              <button type="button" class="flag-chip" data-grep-flag="C" title="3 lines of surrounding context">-C 3 context</button>
+              <span class="flag-chip active" title="Filename (-H), line numbers (-n), case-insensitive (-i), piped to less">-Hni · | less</span>
             </div>
 
             <div class="flag-group" aria-label="Quick glob presets">
@@ -2618,7 +2615,7 @@
                 <div class="cmd-line-label mono">
                   <span>Line 1 · Plain Logs (grep)</span>
                 </div>
-                <code class="cmd-line-code" id="grepLineOut" title="Click to copy grep command">grep -i "exception" app*.log</code>
+                <code class="cmd-line-code" id="grepLineOut" title="Click to copy grep command">grep -Hni "exception" app*.log | less</code>
               </div>
               <button type="button" class="btn-compact" id="copyGrepBtn">Copy</button>
             </div>
@@ -2628,7 +2625,7 @@
                 <div class="cmd-line-label mono">
                   <span>Line 2 · Compressed Logs (zgrep)</span>
                 </div>
-                <code class="cmd-line-code" id="zgrepLineOut" title="Click to copy zgrep command">zgrep -i "exception" app*.log*.gz</code>
+                <code class="cmd-line-code" id="zgrepLineOut" title="Click to copy zgrep command">zgrep -Hni "exception" app*.log*.gz | less</code>
               </div>
               <button type="button" class="btn-compact" id="copyZgrepBtn">Copy</button>
             </div>
@@ -7088,7 +7085,7 @@ INSERT INTO LIVE.LEDGER_EXCEPTION (EXCEPTION_TYPE_GROUP, ENTRY_ID, ORDER_ID, EXC
       // =========================================================================
       // TOOL 03: GREP & ZGREP MULTI-LOG COMMAND BUILDER
       // =========================================================================
-      function buildGrepCommands(patternRaw, globRaw, activeFlags) {
+      function buildGrepCommands(patternRaw, globRaw) {
         const safePattern = (patternRaw || 'pattern').replace(/(["\\$`])/g, '\\$1');
         const glob = (globRaw || '*').trim() || '*';
 
@@ -7104,15 +7101,9 @@ INSERT INTO LIVE.LEDGER_EXCEPTION (EXCEPTION_TYPE_GROUP, ENTRY_ID, ORDER_ID, EXC
           gzGlob = `${glob}*.gz`;
         }
 
-        const shortFlags = ['i', 'n', 'H', 'r', 'E'].filter((f) => activeFlags.has(f)).join('');
-        const parts = [];
-        if (shortFlags) parts.push(`-${shortFlags}`);
-        if (activeFlags.has('C')) parts.push('-C 3');
-        const flagStr = parts.length ? parts.join(' ') + ' ' : '';
-
         return {
-          grepLine: `grep ${flagStr}"${safePattern}" ${plainGlob}`,
-          zgrepLine: `zgrep ${flagStr}"${safePattern}" ${gzGlob}`
+          grepLine: `grep -Hni "${safePattern}" ${plainGlob} | less`,
+          zgrepLine: `zgrep -Hni "${safePattern}" ${gzGlob} | less`
         };
       }
 
@@ -7121,27 +7112,12 @@ INSERT INTO LIVE.LEDGER_EXCEPTION (EXCEPTION_TYPE_GROUP, ENTRY_ID, ORDER_ID, EXC
         const globEl = document.getElementById('grepGlobInput');
         const grepOutEl = document.getElementById('grepLineOut');
         const zgrepOutEl = document.getElementById('zgrepLineOut');
-        const activeFlags = new Set(['i']);
 
         function renderGrep() {
-          const { grepLine, zgrepLine } = buildGrepCommands(patternEl.value, globEl.value, activeFlags);
+          const { grepLine, zgrepLine } = buildGrepCommands(patternEl.value, globEl.value);
           grepOutEl.textContent = grepLine;
           zgrepOutEl.textContent = zgrepLine;
         }
-
-        document.querySelectorAll('[data-grep-flag]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const flag = btn.getAttribute('data-grep-flag');
-            if (activeFlags.has(flag)) {
-              activeFlags.delete(flag);
-              btn.classList.remove('active');
-            } else {
-              activeFlags.add(flag);
-              btn.classList.add('active');
-            }
-            renderGrep();
-          });
-        });
 
         document.querySelectorAll('[data-grep-preset]').forEach((btn) => {
           btn.addEventListener('click', () => {
